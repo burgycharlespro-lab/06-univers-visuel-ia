@@ -7,7 +7,7 @@
 | **Durée estimée** | 5 à 6 semaines, soit 20 à 25 séances de 1 à 2 h (estimation, pas mesure) |
 | **Niveau** | Intermédiaire |
 | **Coût** | 0 €. Tout tourne en local sur la carte graphique du PC, avec des modèles et des logiciels ouverts |
-| **Avant de commencer** | Le PC décrit plus bas, un pilote NVIDIA à jour, de la place sur le SSD, et une petite base d'images d'un univers visuel |
+| **Avant de commencer** | Le PC décrit plus bas, un pilote NVIDIA à jour, de la place sur le SSD, une petite base d'images d'un univers visuel, et Python, git et uv installés ([guide 01](https://github.com/burgycharlespro-lab/00-guides/blob/main/01-installation.md)) |
 
 ## Le projet en une phrase
 
@@ -89,12 +89,13 @@ Ce point se règle **avant** de collecter la moindre image.
 │   └── galerie.py        garder / rejeter, avec les réglages
 ├── workflows/            les workflows ComfyUI (JSON)
 ├── entrainement/
-│   ├── reglages/         les réglages de chaque LoRA
-│   ├── licences.md
-│   └── protocole_dataset.md
+│   ├── reglages/         les réglages de chaque LoRA (GABARIT.md fourni)
+│   ├── licences.md       gabarit fourni
+│   └── protocole_dataset.md   gabarit fourni
 ├── eval/
-│   ├── prompts_fixes.csv les demandes de test, toujours les mêmes
-│   └── resultats/        les grilles de notes, les scores, machine.md
+│   ├── prompts_fixes.csv les demandes de test (en-tête fourni)
+│   ├── grille_notation.md     fournie
+│   └── resultats/        les scores, machine.md (gabarit fourni)
 ├── tests/
 ├── dataset/              les images (ignorées par git)
 ├── modeles/              checkpoints, LoRA, ControlNet (ignorés par git)
@@ -102,6 +103,10 @@ Ce point se règle **avant** de collecter la moindre image.
 ```
 
 **Pourquoi cette séparation** : ce qui se publie (code, réglages, mesures) est d'un côté, ce qui ne se publie pas (images, modèles) de l'autre, déjà exclu par `.gitignore`.
+
+**Les gabarits fournis** sont des fiches à remplir, sans code. Le reste (`app/`, `workflows/`, `tests/`) se crée au fil des modules.
+
+**Les guides communs** des projets 1 à 5 restent valables ici : [03 — architecture de travail](https://github.com/burgycharlespro-lab/00-guides/blob/main/03-architecture-de-travail.md), [04 — évaluation et mesures](https://github.com/burgycharlespro-lab/00-guides/blob/main/04-evaluation-et-mesures.md), [05 — git et GitHub](https://github.com/burgycharlespro-lab/00-guides/blob/main/05-git-et-github.md).
 
 ---
 
@@ -241,7 +246,7 @@ Aucun préréglage OneTrainer officiel pour SDXL sur 8 Go n'a été trouvé le 1
 1. Écrire `eval/prompts_fixes.csv` : 8 à 12 demandes qui couvrent des cas **absents** du jeu de données (autre pose, autre décor, une action), avec une seed fixe par ligne.
    *Pourquoi des cas absents* : redemander une image du jeu de données mesure la mémoire du LoRA, pas sa capacité à créer.
 2. Générer la grille : en lignes les demandes, en colonnes la référence bête puis chaque étape du LoRA.
-3. Écrire une grille de notation de 0 à 2 sur trois critères : personnage reconnaissable, demande respectée, défauts visibles. Noter toutes les images **sans savoir de quelle colonne elles viennent** (mélanger, noter, puis retrouver).
+3. Utiliser la grille de notation fournie (`eval/grille_notation.md`) : 0 à 2 sur trois critères, personnage reconnaissable, demande respectée, défauts visibles. Noter toutes les images **sans savoir de quelle colonne elles viennent** (mélanger, noter, puis retrouver).
    *Pourquoi à l'aveugle* : quand on sait quelle version on regarde, on note ce qu'on espère voir.
 4. Option : calculer le score de ressemblance avec open_clip en Python. Il demande PyTorch : l'installer dans le projet depuis l'index CUDA 13.0 de PyTorch, pas la version par défaut. Tes notes et le score sont-ils d'accord ?
 5. Choisir l'étape retenue et écrire pourquoi dans `eval/resultats/prsnA-v1.md`.
