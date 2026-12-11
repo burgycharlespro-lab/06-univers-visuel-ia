@@ -1,0 +1,21 @@
+# Images, modèles et sorties : jamais sur GitHub (droits des auteurs, poids des fichiers)
+dataset/
+modeles/
+sorties/
+*.safetensors
+*.ckpt
+*.pt
+*.png
+*.jpg
+*.jpeg
+*.webp
+# Exception : captures libres de droits pour le README
+!docs/captures/*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
